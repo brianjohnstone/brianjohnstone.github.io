@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brian Aidan Johnstone, PhD — Mechanical Engineering & Additive Manufacturing</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0b3c5d;
+      --accent-light: #e8f0f5;
+      --border: #d0d7de;
+      --max-w: 920px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Layout */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    header {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-weight: 500;
+    }
+    .bio {
+      max-width: 760px;
+      margin-bottom: 1.75rem;
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:hover { background: #082d46; text-decoration: none; }
+    .btn-outline {
+      background: #fff;
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent-light); }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Experience & Education Items */
+    .entry {
+      margin-bottom: 2rem;
+    }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .entry-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .entry-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .entry-org {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem;
+    }
+    .skill-card h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .skill-card p {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    /* Publications */
+    .pub-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .pub-list li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pub-list li:last-child { border-bottom: none; }
+    .pub-venue {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      .nav-links { gap: 0.9rem; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Brian A. Johnstone, PhD</a>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <header>
+      <h1>Brian Aidan Johnstone, PhD</h1>
+      <p class="subtitle">Mechanical Engineer · Additive Manufacturing, Metrology &amp; Process Qualification</p>
+      <p class="bio">
+        Postdoctoral Researcher at Georgia Tech specializing in in-situ process monitoring, ex-situ metrology (CMM, XCT),
+        and qualification for metal and polymer additive manufacturing. Former General Atomics Project Engineer with
+        experience delivering cost-saving initiatives on the USAF MQ-9 engine program. Available June 2027 · Atlanta, GA (open to relocation).
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="mailto:brian.johnstone@me.gatech.edu">Email Me</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/brian-aidan-johnstone/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Open item: upload resume.pdf to repo root and uncomment below -->
+        <!-- <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a> -->
+      </div>
+    </header>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Postdoctoral Researcher</span>
+          <span class="entry-date">Oct 2026 – Present</span>
+        </div>
+        <div class="entry-org">Georgia Institute of Technology · Atlanta, GA</div>
+        <ul>
+          <li>Operate a commercial robotic arm for reactive-extrusion additive manufacturing (REAM).</li>
+          <li>Develop optical-imaging inspection workflows for dimensional accuracy and layer-adhesion defects in REAM, and for doping accuracy in binder jetting.</li>
+          <li>Measure porosity size and shape using XCT for REAM and high-viscosity stereolithography to evaluate process reliability and repeatability.</li>
+          <li>Design fixtures and tooling in SolidWorks for robotic-arm and XCT applications using GD&amp;T and worst-case tolerance stack-up analysis.</li>
+          <li>Build internal Python tools with LLM-assisted coding to process optical image and XCT data.</li>
+          <li>Manage and support a lab group of 6 graduate and undergraduate students.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Graduate Research Assistant</span>
+          <span class="entry-date">Aug 2021 – Aug 2026</span>
+        </div>
+        <div class="entry-org">Georgia Institute of Technology · Atlanta, GA</div>
+        <ul>
+          <li>Presented biweekly to project teams and quarterly to leadership for Eaton Aerospace and Los Alamos National Laboratory sponsored research.</li>
+          <li><strong>In-Situ Monitoring &amp; Qualification (316L):</strong> Assisted the installation technician with initial setup of an E-Plus M260. Developed a methodology to qualify its coaxial/paraxial photodiodes and NIR camera on 316L using sectioned, polished, and etched single tracks (ASTM E407) with micrograph track morphology as ground truth. Mapped laser focal errors across the build area using a NIR coaxial camera.</li>
+          <li><strong>Equipment Requalification:</strong> Assisted in requalifying E-Plus M260 and EOS M280 machines after lab relocation (single tracks for process parameters and focus across the build volume), plus Zeiss Micura CMM probe calibration and artifact checks.</li>
+          <li><strong>CMM &amp; XCT Metrology:</strong> Programmed a Zeiss Micura CMM in Calypso to inspect LPBF builds across 3 builds from 2 machines—measuring cylinder positions (positional accuracy) and cantilever-beam deflection before/after separation (residual-stress distortion)—including repeatability checks.</li>
+          <li><strong>Electron Beam PBF (Ti-6Al-4V):</strong> Characterized porosity, trapped powder, and dross with in-situ layer-wise IR imaging and XCT. Registered XCT to IR data using flat and curved GD&amp;T datum surfaces and built quantitative defect-detection evaluation frameworks.</li>
+          <li><strong>Design, Printing &amp; SOPs:</strong> Designed XCT and sensor-mounting fixtures in SolidWorks with ASME GD&amp;T fabrication drawings and worst-case tolerance stack-up analysis. Authored lab SOPs for EOS M280, E-Plus M260, Zeiss Metrotom 800 XCT, and Zeiss Micura CMM. Printed A1000 aluminum single tracks/tensile bars and thin-walled Inconel and tungsten nozzle structures (printing only).</li>
+          <li><strong>Teaching &amp; Service:</strong> Taught a 25-student undergraduate engineering design and prototyping section (including GD&amp;T lectures) and a 40-student graduate course in metal AM and ex-situ metrology. Peer reviewer for <em>npj Advanced Manufacturing</em>, MSEC, and SFF.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Project Engineer</span>
+          <span class="entry-date">Oct 2019 – Jun 2021</span>
+        </div>
+        <div class="entry-org">General Atomics Aeronautical Systems · Poway, CA (MQ-9 Engine Program, USAF)</div>
+        <ul>
+          <li>Presented four engine-improvement initiatives to the Program Manager and oversaw two through implementation with ROI analysis, generating a $4.7M cost reduction.</li>
+          <li>Reviewed and negotiated engine subcontractor rates against scope of work, saving $30K.</li>
+          <li>Completed USAF request studies resolving customer-interface, supplier, and MQ-9 maintenance issues, reducing task escalations via root-cause analysis.</li>
+          <li>Supported project engineering operations across productivity, capacity, and safety.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Academic Project Team Lead</span>
+          <span class="entry-date">Jun 2018 – Jun 2019</span>
+        </div>
+        <div class="entry-org">Oregon State University High-Altitude Rocket Team · Corvallis, OR</div>
+        <ul>
+          <li>Led a multidisciplinary senior team (ME, EE, CS, ChE) to design, manufacture, test, and launch a two-stage rocket for Spaceport America Cup 2019 on an $11K budget, meeting ESRA and FAA requirements.</li>
+          <li>Built and tested solid-propellant motors (aluminum pressure vessels, graphite nozzles) and composite airframe structures (carbon fiber/Kevlar body tubes, anodized aluminum interstage coupler, composite fins designed for stability and flutter limits).</li>
+          <li>Tested avionics and recovery systems (landing velocity under 30 ft/s), ran flight simulations (OpenRocket, RAS Aero II), and chaired design reviews with Oregon Rocketry Club and ESRA mentors.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">PhD, Mechanical Engineering</span>
+          <span class="entry-date">December 2026 (Defended Aug 2026)</span>
+        </div>
+        <div class="entry-org">Georgia Institute of Technology · Teaching Certificate</div>
+        <p>Dissertation: In-situ process monitoring and qualification for metal laser powder bed fusion.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">MS, Mechanical Engineering (Thesis)</span>
+          <span class="entry-date">May 2023</span>
+        </div>
+        <div class="entry-org">Georgia Institute of Technology</div>
+        <p>Thesis: Infrared imaging to detect porosity in electron beam powder bed fusion.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">BS, Mechanical Engineering</span>
+          <span class="entry-date">June 2019 · GPA 3.55</span>
+        </div>
+        <div class="entry-org">Oregon State University · Minors: Aerospace Engineering, Mathematics</div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Metrology &amp; Characterization</h3>
+          <p>Zeiss Calypso (CMM programming), Zeiss Metrotom 800 XCT, optical profilometry, optical microscopy, metallography (ASTM E407), in-situ sensing (photodiodes, NIR/IR imaging), measurement repeatability checks.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Design &amp; Tolerancing</h3>
+          <p>GD&amp;T (ASME Y14.5), worst-case tolerance stack-up, fixture design, fabrication drawings, SolidWorks, Fusion 360, ANSYS, Simufact Additive, Magics.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Manufacturing Processes</h3>
+          <p>Metal PBF-LB (EOS M280, E-Plus M260), electron beam PBF, polymer SLA, binder jetting, reactive extrusion, machining, laser cutting, 3D printing.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Materials</h3>
+          <p>316L stainless steel, Ti-6Al-4V, aluminum (A1000, AlSi10Mg), Inconel, tungsten.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Software &amp; Data</h3>
+          <p>Python, MATLAB, Fiji, LLM-assisted tool development, ROS, OpenRocket, RAS Aero II, EES, Inkscape, Cura.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Process &amp; Documentation</h3>
+          <p>SOP development, equipment installation support and requalification, root-cause analysis, process qualification.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">
+        6 published papers, 3 in preparation.
+      </p>
+      <ul class="pub-list">
+        <li>
+          <span class="pub-venue">Journal of Manufacturing Processes · 2025</span><br />
+          "Effect of Threshold Parameters on Infrared Segmentation Methods for Porosity Detection in Electron Beam Powder Bed Fusion."
+          <a href="https://doi.org/10.1016/j.jmapro.2025.06.027" target="_blank" rel="noopener">DOI: 10.1016/j.jmapro.2025.06.027</a>
+        </li>
+        <li>
+          <span class="pub-venue">ASME MSEC · 2026</span><br />
+          "Qualification of In-Situ Melt Pool Monitoring in Laser Powder Bed Fusion."
+          <!-- Open item: add DOI link when available -->
+        </li>
+        <li>
+          <span class="pub-venue">ASME MSEC · 2025</span><br />
+          "In-Situ Measurement of Thin Walls in Laser Powder Bed Fusion."
+          <a href="https://doi.org/10.1115/MSEC2025-155129" target="_blank" rel="noopener">DOI: 10.1115/MSEC2025-155129</a>
+        </li>
+        <li>
+          <span class="pub-venue">ASME MSEC · 2024</span><br />
+          "Quantifying Trapped Powder in Electron Beam Powder Bed Fusion."
+          <a href="https://doi.org/10.1115/MSEC2024-124715" target="_blank" rel="noopener">DOI: 10.1115/MSEC2024-124715</a>
+        </li>
+        <!-- Open item: add 2 SFF paper titles here -->
+      </ul>
+    </section>
+
+    <!-- Affiliations & Contact -->
+    <section id="contact">
+      <h2>Affiliations &amp; Contact</h2>
+      <p style="margin-bottom: 1rem;">
+        <strong>Professional Memberships:</strong> ASME (2021–), SME (2024–), AIAA (2016–), Tau Beta Pi (2017–) ·
+        <strong>Outreach:</strong> BEST Robotics Volunteer (2021–2023)
+      </p>
+      <p>
+        Interested in discussing manufacturing engineering, metrology, or additive manufacturing roles?
+        Reach out at <a href="mailto:brian.johnstone@me.gatech.edu">brian.johnstone@me.gatech.edu</a> or connect on
+        <a href="https://www.linkedin.com/in/brian-aidan-johnstone/" target="_blank" rel="noopener">LinkedIn</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Brian Aidan Johnstone · Atlanta, GA
+    </div>
+  </footer>
+
+</body>
+</html>
