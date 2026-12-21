@@ -13,7 +13,7 @@
       --accent: #0b3c5d;
       --accent-light: #e8f0f5;
       --border: #d0d7de;
-      --max-w: 920px;
+      --max-w: 960px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,6 +58,7 @@
       display: flex;
       gap: 1.25rem;
       font-size: 0.95rem;
+      flex-wrap: wrap;
     }
     .nav-links a { color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
@@ -160,6 +161,78 @@
       margin-bottom: 0.4rem;
     }
 
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .media-placeholder {
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .project-body {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .project-body h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.45rem;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .project-body p {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 0.65rem;
+    }
+    .project-body ul {
+      font-size: 0.9rem;
+      padding-left: 1.15rem;
+      margin-top: auto;
+    }
+
     /* Skills Grid */
     .skills-grid {
       display: grid;
@@ -221,6 +294,7 @@
       <a class="nav-brand" href="#top">Brian A. Johnstone, PhD</a>
       <div class="nav-links">
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#publications">Publications</a>
@@ -309,6 +383,114 @@
           <li>Built and tested solid-propellant motors (aluminum pressure vessels, graphite nozzles) and composite airframe structures (carbon fiber/Kevlar body tubes, anodized aluminum interstage coupler, composite fins designed for stability and flutter limits).</li>
           <li>Tested avionics and recovery systems (landing velocity under 30 ft/s), ran flight simulations (OpenRocket, RAS Aero II), and chaired design reviews with Oregon Rocketry Club and ESRA mentors.</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <div class="project-media">
+            <img src="images/melt-pool-monitoring.png" alt="Melt pool monitoring qualification on 316L"
+                 onerror="this.parentElement.innerHTML='<div class=&quot;media-placeholder&quot;>Upload <code>images/melt-pool-monitoring.png</code><br/>(NIR map or ASTM E407 micrograph)</div>';" />
+          </div>
+          <div class="project-body">
+            <h3>Melt Pool Monitoring Qualification (316L)</h3>
+            <div class="tag-row">
+              <span class="tag">PBF-LB</span>
+              <span class="tag">E-Plus M260</span>
+              <span class="tag">ASTM E407</span>
+            </div>
+            <p>Qualified coaxial/paraxial photodiodes and a NIR camera on 316L stainless steel for in-situ melt pool monitoring.</p>
+            <ul>
+              <li>Used sectioned, polished, and etched single tracks with micrograph morphology as ground truth.</li>
+              <li>Mapped laser focal errors across the build area using a NIR coaxial camera.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media">
+            <img src="images/eb-pbf-ir-xct.png" alt="IR and XCT defect registration for Ti-6Al-4V"
+                 onerror="this.parentElement.innerHTML='<div class=&quot;media-placeholder&quot;>Upload <code>images/eb-pbf-ir-xct.png</code><br/>(IR-to-XCT registration or porosity map)</div>';" />
+          </div>
+          <div class="project-body">
+            <h3>IR-to-XCT Defect Detection (Ti-6Al-4V)</h3>
+            <div class="tag-row">
+              <span class="tag">E-PBF</span>
+              <span class="tag">IR Imaging</span>
+              <span class="tag">XCT</span>
+            </div>
+            <p>Characterized porosity, trapped powder, and dross in electron beam PBF using layer-wise IR imaging and XCT.</p>
+            <ul>
+              <li>Registered XCT to IR data using flat and curved GD&amp;T datum surfaces.</li>
+              <li>Built quantitative frameworks to evaluate defect-detection accuracy.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media">
+            <img src="images/cmm-distortion.png" alt="Zeiss Micura CMM inspection of LPBF parts"
+                 onerror="this.parentElement.innerHTML='<div class=&quot;media-placeholder&quot;>Upload <code>images/cmm-distortion.png</code><br/>(CMM setup or deflection chart)</div>';" />
+          </div>
+          <div class="project-body">
+            <h3>CMM Positional Accuracy &amp; Distortion</h3>
+            <div class="tag-row">
+              <span class="tag">Zeiss Calypso</span>
+              <span class="tag">CMM</span>
+              <span class="tag">GD&amp;T</span>
+            </div>
+            <p>Programmed a Zeiss Micura CMM to inspect LPBF builds across 3 builds from 2 machines.</p>
+            <ul>
+              <li>Measured cylinder positions and cantilever-beam deflection before and after plate separation.</li>
+              <li>Established pegboard datums and performed repeatability checks.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media">
+            <img src="images/ream-inspection.png" alt="Robotic arm REAM and optical inspection"
+                 onerror="this.parentElement.innerHTML='<div class=&quot;media-placeholder&quot;>Upload <code>images/ream-inspection.png</code><br/>(REAM robotic arm or XCT porosity)</div>';" />
+          </div>
+          <div class="project-body">
+            <h3>REAM Optical &amp; XCT Inspection Pipeline</h3>
+            <div class="tag-row">
+              <span class="tag">Robotics</span>
+              <span class="tag">Python</span>
+              <span class="tag">XCT</span>
+            </div>
+            <p>Developing inspection workflows for reactive-extrusion additive manufacturing, binder jetting, and high-viscosity SLA.</p>
+            <ul>
+              <li>Evaluated dimensional accuracy, layer-adhesion defects, doping accuracy, and porosity morphology.</li>
+              <li>Designed SolidWorks fixtures with worst-case tolerance stack-up analysis.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media">
+            <img src="images/rocket-launch.png" alt="Oregon State High-Altitude Rocket Team"
+                 onerror="this.parentElement.innerHTML='<div class=&quot;media-placeholder&quot;>Upload <code>images/rocket-launch.png</code><br/>(Two-stage rocket or motor test)</div>';" />
+          </div>
+          <div class="project-body">
+            <h3>Two-Stage High-Altitude Rocket</h3>
+            <div class="tag-row">
+              <span class="tag">Leadership</span>
+              <span class="tag">Composites</span>
+              <span class="tag">Propulsion</span>
+            </div>
+            <p>Led a multidisciplinary senior team for Spaceport America Cup 2019 on an $11K budget (ESRA/FAA compliant).</p>
+            <ul>
+              <li>Built solid-propellant motors and carbon fiber/Kevlar airframe structures.</li>
+              <li>Validated avionics and recovery systems (landing velocity under 30 ft/s).</li>
+            </ul>
+          </div>
+        </article>
+
       </div>
     </section>
 
