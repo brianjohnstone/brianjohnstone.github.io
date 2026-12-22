@@ -164,8 +164,8 @@
     /* Projects Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
     .project-card {
       background: var(--bg);
@@ -180,19 +180,20 @@
     }
     .project-media {
       width: 100%;
-      aspect-ratio: 16 / 10;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      padding: 0.75rem;
     }
     .project-media img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-height: 460px;
+      height: auto;
+      object-fit: contain;
       display: block;
+      border-radius: 4px;
     }
     .media-placeholder {
       padding: 1rem;
@@ -511,7 +512,7 @@
         -->
 
         <article class="project-card project-card--featured">
-          <div class="project-media" style="aspect-ratio: 21 / 9;">
+          <div class="project-media">
             <img src="images/HARTTeam.jpg" alt="Oregon State High-Altitude Rocket Team"
                  onerror="this.parentElement.innerHTML='<div class=&quot;media-placeholder&quot;>Upload <code>images/rocket-launch.png</code><br/>(Two-stage rocket hero photo)</div>';" />
           </div>
