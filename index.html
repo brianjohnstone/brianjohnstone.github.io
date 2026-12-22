@@ -114,6 +114,36 @@
     }
     .btn-outline:hover { background: var(--accent-light); }
 
+    /* Hero with Headshot */
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .headshot {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--border);
+      flex-shrink: 0;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    @media (max-width: 650px) {
+      .hero-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .btn-row {
+        justify-content: center;
+      }
+    }
+
     /* Sections */
     section {
       padding: 3rem 0;
@@ -361,20 +391,25 @@
   </nav>
 
   <main id="top" class="container">
-    <!-- Hero -->
+<!-- Hero -->
     <header>
-      <h1>Brian Aidan Johnstone, PhD</h1>
-      <p class="subtitle">Mechanical Engineer · Additive Manufacturing, Metrology &amp; Process Qualification</p>
-      <p class="bio">
-        Postdoctoral Researcher at Georgia Tech specializing in in-situ process monitoring, ex-situ metrology (CMM, XCT),
-        and qualification for metal and polymer additive manufacturing. Former General Atomics Project Engineer with
-        experience delivering cost-saving initiatives on the USAF MQ-9 engine program. Available June 2027 · Atlanta, GA (open to relocation).
-      </p>
-      <div class="btn-row">
-        <a class="btn" href="mailto:brian.johnstone@me.gatech.edu">Email Me</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/brian-aidan-johnstone/" target="_blank" rel="noopener">LinkedIn</a>
-        <!-- Open item: upload resume.pdf to repo root and uncomment below -->
-        <!-- <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a> -->
+      <div class="hero-inner">
+        <img src="images/headshot.jpg" alt="Brian Aidan Johnstone" class="headshot" />
+        <div class="hero-text">
+          <h1>Brian Aidan Johnstone, PhD</h1>
+          <p class="subtitle">Mechanical Engineer · Additive Manufacturing, Metrology &amp; Process Qualification</p>
+          <p class="bio">
+            Postdoctoral Researcher at Georgia Tech specializing in in-situ process monitoring, ex-situ metrology (CMM, XCT),
+            and qualification for metal and polymer additive manufacturing. Former General Atomics Project Engineer with
+            experience delivering cost-saving initiatives on the USAF MQ-9 engine program. Available June 2027 · Atlanta, GA (open to relocation).
+          </p>
+          <div class="btn-row">
+            <a class="btn" href="mailto:brian.johnstone@me.gatech.edu">Email Me</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/in/brian-aidan-johnstone/" target="_blank" rel="noopener">LinkedIn</a>
+            <!-- Open item: upload resume.pdf to repo root and uncomment below -->
+            <!-- <a class="btn btn-outline" href="resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a> -->
+          </div>
+        </div>
       </div>
     </header>
 
