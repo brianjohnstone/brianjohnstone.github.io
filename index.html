@@ -263,6 +263,32 @@
       color: var(--muted);
       text-align: center;
     }
+    .video-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
 
     /* Skills Grid */
     .skills-grid {
@@ -465,6 +491,26 @@
                 <source src="images/eb-pbf-ir-xct.mp4" type="video/mp4" />
               </video>
               <span class="video-caption">IR-to-XCT registration / layer-wise comparison</span>
+              <div class="video-single">
+                    <video controls preload="metadata" playsinline>
+                      <source src="videos/eb-pbf-ir-xct.mp4" type="video/mp4" />
+                    </video>
+                    <span class="video-caption">IR-to-XCT registration / layer-wise comparison</span>
+                    <div class="video-legend">
+                      <span class="legend-item">
+                        <span class="legend-swatch" style="background: #008000;"></span>True Positive
+                      </span>
+                      <span class="legend-item">
+                        <span class="legend-swatch" style="background: #ff0000;"></span>False Negative
+                      </span>
+                      <span class="legend-item">
+                        <span class="legend-swatch" style="background: #0000ff;"></span>False Positive
+                      </span>
+                      <span class="legend-item">
+                        <span class="legend-swatch" style="background: #000000;"></span>True Negative
+                      </span>
+                    </div>
+                  </div>
             </div>
           </div>
         </article>
